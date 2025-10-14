@@ -68,6 +68,7 @@ const FeaturedBlog = ({ blog }) => {
                 className="w-full h-full object-cover"
                 width={1024}
                 height={1024}
+                loading="eager"
               />
             ) : (
               <Image

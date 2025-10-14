@@ -23,7 +23,7 @@ const CommunityVideo = () => {
           />
           {/* Use an iframe to embed a YouTube video instead of the video tag */}
           <div className="w-full md:w-[90%] mx-auto bg-accent rounded-[10px] overflow-hidden aspect-[1.85] mt-[30px] object-cover">
-            <iframe
+            {/* <iframe
               // width="1208"
               // height="653"
               src="https://www.youtube.com/embed/zumJJUL_ruM?autoplay=1&mute=1&loop=1&playlist=zumJJUL_ruM"
@@ -32,6 +32,17 @@ const CommunityVideo = () => {
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowFullScreen
               className="w-full h-full"
+            ></iframe> */}
+            <iframe
+              width="1296"
+              height="729"
+              src="https://www.youtube.com/embed/IdejM6wCkxA"
+              title="Dubai, United Arab Emirates 🇦🇪 - by drone [4K]"
+              frameBorder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              // referrerpolicy="strict-origin-when-cross-origin"
+              className="w-full h-full"
+              allowFullScreen
             ></iframe>
           </div>
         </div>

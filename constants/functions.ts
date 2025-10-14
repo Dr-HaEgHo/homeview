@@ -53,6 +53,14 @@ export const formatDateDeprecated = (date: Date): string => {
   return `${day}${getOrdinal(day)} ${month}, ${year}`;
 };
 
+export function convertSmallToOriginal(url: string): string {
+  if (!url) return url;
+
+  // Use regex to replace only the last "/small" or "/small.webp"
+  return url.replace(/\/small(\.[a-zA-Z0-9]+)?$/, '/original$1');
+}
+
+
   // const handleFetch = async (id: string) => {
   //   const query = `
   //   query GetPost($slug: ID!) {

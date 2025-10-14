@@ -1,3 +1,4 @@
+'use client'
 import Image from "next/image";
 import React from "react";
 import garden from "@/assets/images/garden.png";
@@ -18,7 +19,9 @@ const WhyChoose = () => {
             title="Why Choose Home View Real Estate"
             subtitle="Home-view Real Estate is your trusted partner in the UAE to buy high-quality property. We provide you with a smooth, clean and customer-first experience. We bring top-tier developers and best projects in well-known locations"
           />
-          <Button title="EXPLORE HOME LISTINGS" theme="secondary" className="text-sm !py-5 !px-14 !rounded-[6px]"/>
+          <Button 
+          onClick={() => window.open("https://wa.me/+971557303207", "_blank")}
+          title="EXPLORE HOME LISTINGS" theme="secondary" className="text-sm !py-5 !px-14 !rounded-[6px]"/>
         {/* </div> */}
       </div>
     </div>

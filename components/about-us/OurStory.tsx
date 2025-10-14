@@ -1,7 +1,7 @@
 import Image from "next/image";
 import React from "react";
 import Button from "../shared/Button";
-import story from "@/assets/images/story.png";
+import story from "@/assets/images/our-story.png";
 
 const OurStory = () => {
   return (

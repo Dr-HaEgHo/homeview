@@ -30,7 +30,7 @@ const Footer = () => {
             </p>
             <Subscribe /> */}
             <p className="mt-9 text-white text-sm font-medium">
-              First Call Real Estate specializes in off-plan properties and
+              Homeview Real Estate specializes in off-plan properties and
               sales in the UAE. Our expert team is dedicated to providing
               personalized service and guiding you through every step of your
               investment journey. Discover exceptional properties and unlock
@@ -82,7 +82,7 @@ const Footer = () => {
         <div className="!mt-10 flex max-sm:flex-col-reverse max-sm:gap-4 items-center justify-between">
           <div className="w-full ">
             <p className="text-[#d2d2d2] text-sm max-sm:text-center">
-              Copyright 2025, SmartHomes All Rights Reserved
+              Copyright 2025, Homeview All Rights Reserved
             </p>
           </div>
           <div className="flex items-center">

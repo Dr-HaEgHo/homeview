@@ -1,3 +1,4 @@
+'use client'
 import React from "react";
 import Button from "./Button";
 
@@ -17,6 +18,7 @@ const AdBannerSlim = () => {
 
           <Button
             title="Subscribe now"
+            onClick={() => window.open("https://wa.me/+971557303207", "_blank")}
             theme="secondary"
             className="text-base !py-[10px] whitespace-nowrap !px-9 !rounded-[6px] max-md:mt-4"
           />

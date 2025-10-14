@@ -23,19 +23,42 @@ module.exports = {
         pathname: "/project/**", 
       },
       {
+        protocol: "http",
+        hostname: "homeviewdubai.com",
+        port: "",
+        pathname: "/blogs/wp-content/**", 
+      },
+      {
         protocol: "https",
         hostname: "homeviewdubai.com",
         port: "",
-        pathname: "/blogs/wp-content/uploads/**", 
+        pathname: "/blogs/wp-content/**", 
+      },
+      {
+        protocol: "http",
+        hostname: "www.homeviewdubai.com",
+        port: "",
+        pathname: "/blogs/wp-content/**", 
       },
       {
         protocol: "https",
         hostname: "www.homeviewdubai.com",
         port: "",
-        pathname: "/blogs/wp-content/uploads/**", 
+        pathname: "/blogs/wp-content/**", 
+      },
+      {
+        protocol: "https",
+        hostname: "res.cloudinary.com",
+        port: "",
+        pathname: "/dtgibm3jv/**", 
+      },
+      {
+        protocol: "http",
+        hostname: "res.cloudinary.com",
+        port: "",
+        pathname: "/dtgibm3jv/**", 
       },
     ],
   },
 };
 
-// https://res.cloudinary.com/dn7uvrxer/image/upload/v1758936810/property_f6td0y.png

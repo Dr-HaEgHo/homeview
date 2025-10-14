@@ -1,3 +1,4 @@
+'use client'
 import Image from 'next/image';
 import React from 'react'
 import SectionHeader from '../shared/SectionHeader';
@@ -19,7 +20,9 @@ const HomeAd = () => {
             subtitle="Want to secure a GOLDEN VISA by investing in the UAE?"
             para="Invest in UAE properties with our expert guidance and register your interest today to learn how you can obtain your Golden Visa!"
           />
-          <Button title="REGISTER YOUR INTEREST" theme="secondary" className="text-sm !py-5 !px-14 !rounded-[6px]"/>
+          <Button
+          onClick={() => window.open("https://wa.me/+971557303207", "_blank")}
+           title="REGISTER YOUR INTEREST" theme="secondary" className="text-sm !py-5 !px-14 !rounded-[6px]"/>
         {/* </div> */}
       </div>
     </div>

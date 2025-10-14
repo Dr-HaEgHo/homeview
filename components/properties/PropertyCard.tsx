@@ -8,7 +8,7 @@ import { removeAsterisks } from "@/constants/functions";
 
 interface PropertyCardProps {
   id: string;
-  image: StaticImageData;
+  image: StaticImageData | string;
   featured?: boolean;
   tags?: string[];
   title: string;
@@ -47,6 +47,8 @@ const PropertyCard: React.FC<PropertyCardProps> = ({
           width={1024}
           height={1024}
           className="object-cover w-full h-full"
+          loading="lazy"
+          // unoptimized={true}
         />
         <div className="absolute top-3 left-3 flex gap-2">
           {featured && (

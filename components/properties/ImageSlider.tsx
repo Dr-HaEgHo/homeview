@@ -8,12 +8,14 @@ import "swiper/css/navigation";
 import "swiper/css/pagination";
 import { Autoplay, EffectFade, Navigation, Pagination } from "swiper/modules";
 import Image from "next/image";
+import { convertSmallToOriginal } from "@/constants/functions";
 
 interface props {
   images: string[];
   setIsOpen: Function;
   image?: number;
   setImage: Function;
+  setImageLoading: Function;
   next: Function;
   prev: Function;
   refObj: React.RefObject<any>;
@@ -70,6 +72,7 @@ const ImageSlider: FC<props> = ({
                 className="h-full aspect-[1.9] w-full object-cover"
                 width={1024}
                 height={1024}
+                loading="lazy"
               />
             </div>
           </SwiperSlide>

@@ -8,6 +8,7 @@ import {
   ChevronDown,
   ChevronLeft,
   ChevronRight,
+  Clock,
   Info,
   Phone,
   Share2,
@@ -29,8 +30,12 @@ import Modal from "@/components/shared/Modal";
 // import remarkGfm from "remark-gfm";
 import ReactMarkdown from "react-markdown";
 import rehypeRaw from "rehype-raw";
-import empty from "@/assets/icons/empty.svg"
+import empty from "@/assets/icons/empty.svg";
 import shahriyar from "@/assets/images/shahriyar.png";
+import { convertSmallToOriginal } from "@/constants/functions";
+import ProgressiveImage from "@/components/shared/ProgressiveImage";
+import { AnimationDemo } from "@/components/shared/Load";
+import SmartImage from "@/components/shared/SmartImage";
 
 const ContactInfo = () => {
   return (
@@ -46,7 +51,9 @@ const ContactInfo = () => {
             />
           </div>
           <div className="flex flex-col lg:gap-[10px] text-card-title">
-            <h4 className="text-base lg:text-xl font-medium">Shahriyar Ahmed</h4>
+            <h4 className="text-base lg:text-xl font-medium">
+              Shahriyar Ahmed
+            </h4>
             <p className="text-sm lg:text-base font-normal">Speak with agent</p>
           </div>
         </div>
@@ -64,7 +71,7 @@ const ContactInfo = () => {
           theme="secondary"
           icon={<Phone size={14} color="#fff" />}
           className="w-full justify-center max-lg:text-sm lg:!py-[15px]"
-          onClick={() => window.location.href = "tel:+971557303207"}
+          onClick={() => (window.location.href = "tel:+971557303207")}
         />
         <Button
           title="Whatsapp"
@@ -97,6 +104,7 @@ const Page = () => {
   const [open, setOpen] = useState<boolean>(false);
   const [imageIdx, setImageIdx] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [imgLoading, setImgLoading] = useState<boolean>(true);
 
   const fetchProperties = async () => {
     setGlobalLoading && setGlobalLoading(true);
@@ -120,6 +128,7 @@ const Page = () => {
     if (swiperRef.current) {
       swiperRef.current.slideNext();
     }
+    setImgLoading(true);
   };
 
   // Custom prev function
@@ -127,6 +136,7 @@ const Page = () => {
     if (swiperRef.current) {
       swiperRef.current.slidePrev();
     }
+    setImgLoading(true);
   };
 
   useEffect(() => {
@@ -149,12 +159,22 @@ const Page = () => {
               />
             </div>
             <div className="w-[80%] h-full rounded-lg overflow-hidden">
+              {imgLoading === true && (
+                <div className="w-full h-full absolute top-0 text-card-title left-0 flex flex-col items-center justify-center bg-">
+                  <AnimationDemo />
+                  loading image...
+                </div>
+              )}
               <Image
+                // src={convertSmallToOriginal(details.images[imageIdx !== null ? imageIdx : 0])}
                 src={details.images[imageIdx !== null ? imageIdx : 0]}
                 alt="property"
                 className="w-full h-auto"
                 width={1024}
                 height={1024}
+                unoptimized
+                onLoadingComplete={() => setImgLoading(false)}
+                onError={(err: any) => console.log("this is the error :::::::", err)}
               />
             </div>
             <div className="w-14 h-14 rounded-full flex items-center justify-center hoverActiveBlack">
@@ -174,7 +194,11 @@ const Page = () => {
       <div className="container">
         {error !== null ? (
           <div className="w-full h-[600px] bg-accent flex flex-col items-center justify-center">
-            <Image src={empty} alt="empty state" className="w-[100px] md:w-[200px]" />
+            <Image
+              src={empty}
+              alt="empty state"
+              className="w-[100px] md:w-[200px]"
+            />
             <p className="text-lg text-accent3 font-semibold text-center">
               Oops Something went wrong!
             </p>
@@ -196,6 +220,7 @@ const Page = () => {
                     prev={handleNext}
                     next={handleNext}
                     refObj={swiperRef}
+                    setImageLoading={setImgLoading}
                   />
                 </div>
                 <p className="text-card-title text-sm font-normal mt-5">
